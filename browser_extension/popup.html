@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petenna 内容发布安全助手</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-row">
+        <div class="brand">
+          <img src="icons/icon48.png" alt="Petenna" class="brand-icon" />
+          <div>
+            <div class="brand-title">Petenna 发布安全助手 <span style="font-size:10px;color:#64748b;font-weight:500;">v1.5.4</span></div>
+            <div class="status-line">
+              <span id="status-dot" class="dot dot-offline"></span>
+              <span id="status-text">正在检测本地工作台…</span>
+            </div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="btn-refresh" class="icon-btn" title="刷新草稿与连接状态" type="button">↻</button>
+          <button id="btn-open-console" class="link-btn" type="button">打开工作台</button>
+        </div>
+      </div>
+
+      <div class="project-row">
+        <label for="project-select" class="project-label">当前项目</label>
+        <select id="project-select" class="project-select">
+          <option value="">加载中…</option>
+        </select>
+      </div>
+    </header>
+
+    <section class="tab-context">
+      <div class="tab-context-top">
+        <div id="tab-platform-info" class="tab-platform-info">📍 正在识别当前标签页…</div>
+        <div class="filter-toggle" role="group" aria-label="筛选模式">
+          <button id="filter-current" class="seg-btn" type="button">仅当前平台</button>
+          <button id="filter-all" class="seg-btn active" type="button">全部 13 平台</button>
+        </div>
+      </div>
+
+      <div id="quick-launch-wrap" class="quick-launch hidden">
+        <div class="quick-launch-label">快捷打开普通浏览器创作页（零调试端口）：</div>
+        <div id="quick-launch-chips" class="quick-chips"></div>
+      </div>
+    </section>
+
+    <div id="notice-bar" class="notice-bar hidden" role="status"></div>
+
+    <main id="main-content" class="draft-list">
+      <div class="empty-state">正在读取本地待发草稿…</div>
+    </main>
+
+    <footer class="safety-footer">
+      🛡️ 仅人工点击辅助填草稿 · 绝不自动点击发布 · 请保持国内平台直连宽带
+    </footer>
+  </div>
+
+  <script src="platforms.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

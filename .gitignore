@@ -1,0 +1,41 @@
+# 环境变量与密钥（严禁入库）
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+secrets/
+
+# 运行时数据、Cookie、登录态与数据库（严禁入库）
+data/
+cookies/
+config/enabled
+*.db
+*.sqlite
+*.sqlite3
+*.log
+logs/
+
+# 大体积音视频与临时素材（严禁入库）
+videos/
+media/
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.flv
+*.zip
+*.tar.gz
+
+# 系统与编辑器缓存
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+
+# 每日生成草稿包（严禁入库）
+drafts/

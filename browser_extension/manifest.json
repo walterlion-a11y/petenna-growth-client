@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "Petenna 内容发布安全助手",
+  "version": "1.5.4",
+  "description": "极简 2 步直达安全发布：按需在创作页右下角浮出 3 键接力卡，仅人工点击时辅助填入草稿文案，零后台轮询、绝不自动发布。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://creator.xiaohongshu.com/*",
+        "https://mp.weixin.qq.com/*",
+        "https://creator.douyin.com/*",
+        "https://channels.weixin.qq.com/*",
+        "https://zhuanlan.zhihu.com/*",
+        "https://www.zhihu.com/*",
+        "https://member.bilibili.com/*",
+        "https://mp.toutiao.com/*",
+        "https://x.com/*",
+        "https://twitter.com/*",
+        "https://www.facebook.com/*",
+        "https://business.facebook.com/*",
+        "https://www.linkedin.com/*",
+        "https://www.threads.net/*",
+        "https://www.threads.com/*",
+        "https://www.instagram.com/*",
+        "https://www.tiktok.com/*"
+      ],
+      "js": [
+        "platforms.js",
+        "fill_content.js",
+        "handoff_overlay.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Petenna 内容发布安全助手",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8787/*",
+    "http://localhost:8787/*"
+  ]
+}
